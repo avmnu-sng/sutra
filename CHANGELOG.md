@@ -14,6 +14,12 @@ to follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   message. `scripts/check.sh` runs it as `policy-tests`, and CI runs it again
   under macOS bash 3.2.
 
+### Changed
+
+- `profiles/standard.md` asks for the extra search after a clean result only
+  on shipment-blocking work, as `verify-completeness` does, instead of on every
+  sweep.
+
 ## [0.3.3] - 2026-11-18
 
 ### Changed

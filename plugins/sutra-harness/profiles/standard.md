@@ -15,5 +15,5 @@
 - Full rigor regardless of size, and effort scaled to complexity times blast
   radius. Cut breadth to save effort, never the correctness floor.
 - Finish verification lists. A check is done when every finding is addressed
-  and the same search, run case-insensitively, comes back empty -- then run it
-  once more.
+  and the same search, run case-insensitively, comes back empty. For
+  shipment-blocking work, run it once more after that first clean result.
