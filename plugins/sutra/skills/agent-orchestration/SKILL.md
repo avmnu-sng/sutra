@@ -11,27 +11,29 @@ you publish, regardless of which agent produced it.
 
 ## When to use
 
-Delegate work that is well-specified, has a checkable answer, and does not
-depend on holding the whole problem in your head:
+Delegate when the payoff clearly beats the overhead. Each subagent starts cold:
+it re-reads what it needs and reports back, and then you read its report. That
+pays for sizeable work that is well-specified, has a checkable answer, and does
+not depend on holding the whole problem in your head:
 
-- **Mechanical tracing.** Follow one call path, one data flow, or one config
-  chain to its end. "Trace how a request reaches the persistence layer."
-- **Point verification.** Confirm one claim at one location. "Does function
-  `parse_header` at `src/net/http.rb` handle a missing content-length?"
+- **Long mechanical traces.** Follow one call path, data flow, or config chain
+  across many files to its end. "Trace how a request reaches the persistence
+  layer."
 - **Search and aggregation.** Find every call site, collect all matches of a
-  pattern, tally occurrences across a tree.
+  pattern, tally occurrences across a large tree.
 - **Parallel independent reads.** Fan out N agents to read N files or modules
   for coverage when the reads do not depend on each other.
-- **Validation.** Check one agent's claim against the code, or cross-check two
-  agents that touched the same surface.
+- **Cross-checks.** Settle a contradiction between two agents that touched the
+  same surface, when the evidence spans more than a few files.
 
-Rule of thumb: if you can state the question, the exact place to look, and the
-shape of a correct answer, an agent can do it.
+Rule of thumb: delegate when you can state the question, the exact place to
+look, and the shape of a correct answer, and the work would take more than a
+handful of your own tool calls.
 
 ## When not to use
 
 Keep these yourself. Delegating them produces confident, wrong, or shallow
-output:
+output, or costs more than it saves:
 
 - **Architecture and design thinking.** Agents analyze components in isolation.
   They miss cross-component interactions, shared-state coupling, and cascading
@@ -44,6 +46,9 @@ output:
   session -- prior decisions, constraints you discovered, why option B was
   already ruled out. If the answer depends on context you built up, the agent
   cannot reconstruct it.
+- **Small checks.** A few file reads, one claim at one location, or a re-check
+  of your own work. Doing it yourself is faster than briefing an agent and
+  reading its report.
 
 If the task needs you to hold multiple parts in tension at once, do it yourself.
 

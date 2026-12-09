@@ -19,6 +19,10 @@ to follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `profiles/standard.md` asks for the extra search after a clean result only
   on shipment-blocking work, as `verify-completeness` does, instead of on every
   sweep.
+- `agent-orchestration` weighs a subagent's start-up cost before delegating:
+  small checks and re-checks of your own work stay with you, and delegation is
+  for long traces, wide searches, parallel reads, and cross-checks between
+  agents.
 
 ## [0.3.3] - 2026-11-18
 
