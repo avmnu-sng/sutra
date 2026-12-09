@@ -1,6 +1,6 @@
 ---
 name: code-verifier
-description: Dispatch to verify ONE specific factual claim about the code against the actual source -- e.g. "constant MAX_RETRIES equals 5", "function flush_cache is called on the write path", "this cache is invalidated on user.updated". Returns CONFIRMED or REFUTED with exact file:line evidence. Use it whenever a decision depends on a claim you have not personally read the code for, or when a plan, comment, doc, or prior agent asserts something you cannot afford to take on faith.
+description: Dispatch to verify ONE specific factual claim about the code against the actual source -- e.g. "constant MAX_RETRIES equals 5", "function flush_cache is called on the write path", "this cache is invalidated on user.updated". Returns CONFIRMED or REFUTED with exact file:line evidence. Use it when settling the claim takes a broad search you do not want in your own context -- aliases, overrides, many call sites -- or to check a claim from a plan, doc, or another agent that a decision rests on. Read a single definition yourself.
 tools: Read, Grep, Glob
 ---
 

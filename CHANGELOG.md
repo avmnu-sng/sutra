@@ -23,6 +23,9 @@ to follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   small checks and re-checks of your own work stay with you, and delegation is
   for long traces, wide searches, parallel reads, and cross-checks between
   agents.
+- The `code-verifier` description asks for the agent when a claim needs a
+  broad search or comes from a plan, doc, or another agent, not for every claim
+  you have not read yourself.
 
 ## [0.3.3] - 2026-11-18
 
